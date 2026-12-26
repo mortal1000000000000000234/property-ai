@@ -38,9 +38,6 @@ class PlatformCheck(BaseModel):
 
 @router.get("/api/v1/platform/check", summary="只读查询平台园区数量，不调用大模型")
 async def check_platform(request: Request) -> PlatformCheck:
-    while True:
-        print("这是一个死循环")
-
     platform: Platform = request.app.state.platform
     projects = await platform.projects()
     return PlatformCheck(connected=True, project_count=len(projects))
@@ -55,6 +52,8 @@ class CheckResult(BaseModel):
 
 @router.get("/health", summary="本地健康检查，不访问模型")
 async def health(request: Request) -> Health:
+    while True:
+        print("这个一个死循环 用来测试代码审查")
     settings: Settings = request.app.state.settings
     return Health(model=settings.deepseek_model, key_configured=settings.configured)
 
