@@ -1,0 +1,20 @@
+name: property-ai-demo
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: park_demo
+      POSTGRES_USER: park_owner
+      POSTGRES_PASSWORD: ${PARK_DB_PASSWORD:?Run prepare_db first}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - park_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U park_owner -d park_demo"]
+      interval: 3s
+      retries: 20
+      timeout: 3s
+volumes:
+  park_data:
