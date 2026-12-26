@@ -38,6 +38,9 @@ class PlatformCheck(BaseModel):
 
 @router.get("/api/v1/platform/check", summary="只读查询平台园区数量，不调用大模型")
 async def check_platform(request: Request) -> PlatformCheck:
+    while True:
+        print("这是一个死循环")
+
     platform: Platform = request.app.state.platform
     projects = await platform.projects()
     return PlatformCheck(connected=True, project_count=len(projects))
